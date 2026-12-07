@@ -113,7 +113,7 @@ values are now one source weight for the whole CJK: hangul 439.9/638.8, han/kana
 440.6/632.6. Measured hangul/han ratio 1.1412 vertical and 0.9647 horizontal
 against Pretendard's 1.1426 and 0.9690, and hangul `T` tightens to 0.1260. See
 [ADR 0014](docs/adr/0014-the-compensation-target-erases-the-source-relative-weighting.md),
-which is open and specifies the change.
+which records the change and the measurement behind it; it shipped in 1.0.0.
 
 ### D4 — Han coverage: accept Pretendard JP's 7138, graft no third han source
 
@@ -212,8 +212,9 @@ fallback beats a glyph that renders faint.
 ## 2. Done-when
 
 Automated, in [`scripts/verify.py`](scripts/verify.py), **asserting rather than
-reporting** — the exit code is the gate. Status: **158/158 across all four
-faces.**
+reporting** — the exit code is the gate. Status: **166/166 across all four
+faces.** (154 at 0.9.0, 158 at 1.0.0, 166 from 1.0.2, where the syllable-wide
+hinting check joined.)
 
 1. every CJK advance is exactly 2× the Latin advance; every half-width glyph exactly 1×
 2. every advance agrees with the width provider across all 21349 covered
@@ -243,13 +244,17 @@ faces.**
 Manual, and the real gate:
 
 14. TUIs render with no column shear, including the Braille idle spinner and
-    box-drawn frames. **macOS: passed. Windows: not run.**
+    box-drawn frames. **macOS: passed. Windows: passed** — Windows Terminal and
+    conhost both, at a measured em of 14 px where ttfautohint's grid-fitting
+    actually arbitrates, and read off the captures rather than eyeballed.
+    [ADR 0017](docs/adr/0017-windows-verified.md) records it, and the one
+    platform difference it turned up: conhost gives every conjoining jamo a
+    cell, so NFD Korean runs wider there than the 2/0/0 this font declares and
+    Windows Terminal honours.
 
-    What macOS closes is the font side. Shear is an advance disagreeing with what
-    the emulator reserved, and advances are binary data — identical on both
-    platforms and asserted by check 2. The residual Windows risk is whether the
-    terminal there reserves the same widths this provider does, which is not a
-    property of the font.
+    What neither platform closes is a Windows word processor: the `OS/2`
+    codepage bits of check 9 are asserted from the binary and have never been
+    observed in Word.
 15. side-by-side against Sarasa Term K at equal cell width shows the hangul
     improvement. **If it does not, stop — the premise was wrong.** Passed.
 
@@ -277,11 +282,6 @@ byte for byte, and CI enforces it.
 ---
 
 ## 4. Deferred
-
-**The stroke-weight target.**
-[ADR 0014](docs/adr/0014-the-compensation-target-erases-the-source-relative-weighting.md)
-is open, specified and measured. It changes every CJK outline, so it lands on top
-of a released baseline where the diff is attributable to one decision.
 
 **Hinting x as well as y.** ttfautohint hints in y only — measured, horizontal
 strokes gain +21 to +36 and vertical strokes gain nothing, and no `-a` value
