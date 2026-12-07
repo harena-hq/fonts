@@ -58,26 +58,26 @@ npm install --ignore-scripts --no-audit --no-fund \
   /tmp/harena-npm-pack/harena-hq-term-font-1.0.0.tgz
 ```
 
-## Registry bootstrap
+## Registry state
 
-Before enabling automatic publication:
+`@harena-hq/term-font` is published: 1.0.0 to 1.0.3. Those are the font releases
+made before this repository existed; their published metadata names
+`harena-hq/harena-term-font` and cannot be changed, and the old URL redirects.
+Their provenance is the receipt — 1.0.1 to 1.0.3 name that repository,
+`.github/workflows/release.yml` and a plain `v*` tag, and 1.0.0 carries no
+attestation at all, having been published by hand.
 
-1. Create the `harena-hq` organization on npmjs.com.
-2. Confirm ownership of `@harena-hq/term-font` and publish its first version
-   with an npm account protected by two-factor authentication if npm requires a
-   package to exist before its trusted publisher can be configured.
-3. In the package settings, register GitHub Actions trusted publishing for
-   `harena-hq/fonts`, the workflow `term-release.yml` and the environment
-   `npm-term`. (It named `harena-hq/harena-term-font` and `release.yml` until
-   Term moved into `term/` of `harena-hq/fonts`; a repository rename does not
-   carry a trusted publisher.)
-4. Add the GitHub repository variable `NPM_PUBLISH_TERM` with the value `true`.
-   Harena UI has its own, `NPM_PUBLISH_UI`.
+Nothing has been published from this repository yet, so the next `term-v*` tag is
+the first run that exercises it. Trusted publishing is registered for
+`harena-hq/fonts`, this workflow file and the `npm-term` environment — registered
+again rather than moved, because a repository rename does not carry a trusted
+publisher. `npm/package.json` already names `harena-hq/fonts` in `repository`,
+which is what npm provenance checks against.
 
-The already-published `v1.0.0` GitHub Release predates this workflow, so its npm
-package must be bootstrapped manually. Re-dispatching that tag would stop when
-`gh release create` finds the existing release. Automation starts with the next
-tag.
+Two things follow for a tag here. The trigger is `term-v*`, and a plain `v*` tag
+publishes nothing — tagging `v1.0.4` and watching the registry stay quiet is the
+expected outcome. And whether a tag may reach the registry at all is a repository
+variable: `NPM_PUBLISH_TERM`, with `NPM_PUBLISH_UI` beside it for Harena UI.
 
 With `NPM_PUBLISH_TERM` absent or false, a tag still builds, packs and installs the
 npm tarball but does not contact the registry. With it true, the build job
@@ -116,6 +116,11 @@ tag = term-v1.1.0
 # if npm 1.0.1 was already a CSS-only patch, for example:
 npm/package.json version = 1.1.0
 ```
+
+`VERSION` is `major.minor` with the minor padded to three digits, because
+`head.fontRevision` carries exactly two fields: the font released as `v1.0.3`
+is `VERSION = "1.003"`. Writing `1.0.3` there fails the build rather than
+shipping a wrong number, since `float("1.0.3")` is no number at all.
 
 This path publishes the TTF and WOFF2 GitHub assets and the npm package.
 The two versions may happen to be equal, but the workflow does not require it.

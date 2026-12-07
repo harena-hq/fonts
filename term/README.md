@@ -36,17 +36,25 @@ Grab the latest release from [**Releases**](https://github.com/harena-hq/fonts/r
 > [known limitations](CHANGELOG.md#known) are listed, and each is a decision
 > with a record behind it. See [the road to 1.0](CHANGELOG.md#the-road-to-10).
 
-| archive | for |
+| file | for |
 |---|---|
 | `HarenaTerm-ttf.zip` | desktop — terminals, editors, word processors |
 | `HarenaTerm-woff2.zip` | web — browser-based terminals via `@font-face` |
+| `fonts-harena-term_*_all.deb` | Linux — `dpkg -i`; the same four TTFs with the notices beside them |
 
-The WOFF2 faces are also prepared as the `@harena-hq/term-font` npm package.
-Until that namespace is registered and publishing is enabled, Releases remain
-the authoritative download. Maintainer instructions are in
-[`docs/npm-publishing.md`](docs/npm-publishing.md).
+The four WOFF2 faces are on npm too:
 
-Each holds four faces: `Harena Term K` and `Harena Term J`, Regular and Bold.
+```sh
+npm install @harena-hq/term-font
+```
+
+The package carries WOFF2 only, with a CSS entry point per regional cut —
+[`npm/README.md`](npm/README.md) describes it, and
+[`docs/npm-publishing.md`](docs/npm-publishing.md) is the maintainer procedure.
+The desktop TTFs are GitHub Release assets, not npm ones.
+
+Every one of them carries four faces: `Harena Term K` and `Harena Term J`, Regular
+and Bold.
 
 ## Install
 
