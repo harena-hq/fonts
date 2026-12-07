@@ -36,17 +36,24 @@ Harena Term は各文字体系を、**その固有アドバンスがセルにち
 > [既知の制限](CHANGELOG.md#known)は一覧にしてあり、そのどれもが見落としではなく
 > 記録を伴う決定です。[1.0 までの道のり](CHANGELOG.md#the-road-to-10)。
 
-| アーカイブ | 用途 |
+| ファイル | 用途 |
 |---|---|
 | `HarenaTerm-ttf.zip` | デスクトップ — ターミナル、エディタ、ワープロ |
 | `HarenaTerm-woff2.zip` | ウェブ — `@font-face` でブラウザ上のターミナルへ |
+| `fonts-harena-term_*_all.deb` | Linux — `dpkg -i`、同じ四つの TTF と著作者表示のファイル |
 
-四つの WOFF2 は `@harena-hq/term-font` npm パッケージとしても配布できる構成に
-なっています。その名前を登録して公開を有効にするまでは、Releases が正式な
-ダウンロード元です。メンテナ向けの手順は
+四つの WOFF2 は npm でも配布しています:
+
+```sh
+npm install @harena-hq/term-font
+```
+
+パッケージに入るのは WOFF2 だけで、地域別の CSS の読み込み元は
+[`npm/README.md`](npm/README.md) に、メンテナ向けの手順は
 [`docs/npm-publishing.md`](docs/npm-publishing.md) に記録されています。
+デスクトップ用 TTF は npm パッケージではなく Releases のみで配布されます。
 
-各アーカイブに四つの書体が入っています: `Harena Term K` と `Harena Term J` の
+いずれも四つの書体を収録しています: `Harena Term K` と `Harena Term J` の
 Regular と Bold。
 
 ## インストール

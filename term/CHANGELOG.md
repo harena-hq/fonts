@@ -248,7 +248,8 @@ and Bold, at 38478 glyphs and 37652 codepoints each.
   See [ADR 0010](docs/adr/0010-ttfautohint-hints-y-only.md).
 - TUI rendering is verified on macOS. **Not verified on Windows.**
 
-[Unreleased]: https://github.com/harena-hq/fonts/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/harena-hq/fonts/compare/v1.0.3...HEAD
+[1.0.3]: https://github.com/harena-hq/fonts/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/harena-hq/fonts/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/harena-hq/fonts/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/harena-hq/fonts/releases/tag/v1.0.0
